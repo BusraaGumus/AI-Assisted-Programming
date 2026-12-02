@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eser Detayı — Fleur de Soie</title>
+  <style>
+    :root {
+      --bg: #090b14;
+      --surface: #121629;
+      --surface-2: #191f3a;
+      --text: #eef2ff;
+      --muted: #9aa4c7;
+      --cyan: #00f5d4;
+      --purple: #9b5de5;
+      --danger: #ff4d6d;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(9, 11, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 50;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .logo { font-size: 1.35rem; font-weight: 800; color: var(--cyan); }
+    .logo span { color: var(--purple); }
+
+    nav { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+    nav a { font-size: 0.95rem; color: var(--muted); }
+    nav a:hover { color: var(--cyan); }
+
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface-2);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #090b14;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    main {
+      max-width: 1100px;
+      width: 100%;
+      margin: 2rem auto;
+      padding: 0 1.25rem 3rem;
+      flex: 1;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.25rem;
+      color: var(--cyan);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .detail-card {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.5rem;
+    }
+
+    .detail-img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      border-radius: 14px;
+      background: var(--surface-2);
+    }
+
+    .cat-tag {
+      display: inline-block;
+      background: rgba(155, 93, 229, 0.2);
+      border: 1px solid rgba(155, 93, 229, 0.45);
+      color: #d8b4fe;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .price-box {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin: 0.85rem 0;
+    }
+
+    .price-now { font-size: 1.6rem; font-weight: 800; color: var(--cyan); }
+    .price-old { color: var(--muted); text-decoration: line-through; }
+
+    .specs-title { font-size: 0.95rem; font-weight: 700; margin-top: 1rem; margin-bottom: 0.4rem; }
+    ul.specs { padding-left: 1.25rem; color: var(--muted); margin-bottom: 1rem; }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+
+    .qty-btn {
+      width: 38px;
+      height: 38px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .qty-btn:hover { background: rgba(0, 245, 212, 0.15); color: var(--cyan); }
+
+    .qty-val { min-width: 36px; text-align: center; font-weight: 700; }
+
+    .add-btn {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #090b14;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .not-found {
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem 1.5rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+  <link rel="stylesheet" href="fleur.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">Fleur de Soie</a>
+      <nav>
+        <a href="index.html">Ana Sayfa</a>
+        <a href="contact.html">İletişim</a>
+        <a href="index.html#sepet" class="cart-btn">
+          Sepetim <span id="sepet-sayac" class="badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <a href="index.html#urunler" class="back-link">Koleksiyona dön</a>
+    <div id="detay-alani"></div>
+  </main>
+
+  <footer>
+    <p>Fleur de Soie · E-ticaret proje vitrini</p>
+  </footer>
+
+  <script>
+    const CART_KEY = "fleur_de_soie_sepet";
+
+    function sepetiGetir() {
+      try {
+        return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function sepetRozetiniGuncelle() {
+      const toplam = sepetiGetir().reduce((acc, item) => acc + item.adet, 0);
+      document.getElementById("sepet-sayac").textContent = toplam;
+    }
+
+    function sepeteEkle(urun, adet) {
+      const sepet = sepetiGetir();
+      const mevcut = sepet.find((i) => i.id === urun.id);
+      const yeniAdet = (mevcut ? mevcut.adet : 0) + adet;
+
+      if (yeniAdet > urun.stok) {
+        alert(`Stok sınırını aştınız. En fazla ${urun.stok} adet ekleyebilirsiniz.`);
+        return;
+      }
+
+      if (mevcut) mevcut.adet = yeniAdet;
+      else sepet.push({ id: urun.id, ad: urun.ad, fiyat: urun.fiyat, adet });
+
+      localStorage.setItem(CART_KEY, JSON.stringify(sepet));
+      sepetRozetiniGuncelle();
+      alert(`${adet} adet "${urun.ad}" sepete eklendi.`);
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const idParam = Number(params.get("id"));
+    const detayAlani = document.getElementById("detay-alani");
+
+    sepetRozetiniGuncelle();
+
+    fetch("products.json")
+      .then((res) => {
+        if (!res.ok) throw new Error("Ürünler yüklenemedi.");
+        return res.json();
+      })
+      .then((urunler) => {
+        const urun = urunler.find((u) => u.id === idParam);
+        if (!urun || !idParam) {
+          detayAlani.innerHTML = `
+            <div class="not-found">
+              <h1 style="color: var(--danger); margin-bottom: 0.5rem;">Ürün bulunamadı</h1>
+              <p style="color: var(--muted); margin-bottom: 1.25rem;">Aradığınız ürün kaydı mevcut değil veya geçersiz bir bağlantı kullanıldı.</p>
+              <a href="index.html" class="add-btn">Vitrine Dön</a>
+            </div>
+          `;
+          return;
+        }
+
+        document.title = `${urun.ad} — Fleur de Soie`;
+        let seciliAdet = urun.stok > 0 ? 1 : 0;
+
+        detayAlani.innerHTML = `
+          <div class="detail-card">
+            <div>
+              <img src="${urun.gorsel}" alt="${urun.ad}" class="detail-img" />
+            </div>
+            <div>
+              <span class="cat-tag">${urun.kategori}</span>
+              <h1>${urun.ad}</h1>
+              <p style="color: var(--cyan); font-weight: 700; margin-top: 0.25rem;">Puan: ★ ${urun.puan} / 5.0</p>
+              <div class="price-box">
+                <span class="price-now">${urun.fiyat.toLocaleString("tr-TR")} TL</span>
+                ${
+                  urun.eski_fiyat
+                    ? `<span class="price-old">${urun.eski_fiyat.toLocaleString("tr-TR")} TL</span>`
+                    : ""
+                }
+              </div>
+              <p style="color: var(--muted);">${urun.kisa_aciklama}</p>
+              <p class="specs-title">Baskı bilgileri</p>
+              <ul class="specs">
+                ${urun.ozellikler.map((oz) => `<li>${oz}</li>`).join("")}
+              </ul>
+              <p class="specs-title"><a href="https://www.clevelandart.org/art/${urun.eser}" class="back-link">Müze kaydı · CC0</a></p>
+              <p style="font-size: 0.9rem;">
+                Stok Durumu: <strong style="color: ${urun.stok < 5 ? "var(--danger)" : "var(--cyan)"};">${urun.stok} adet</strong>
+              </p>
+
+              <div class="qty-row">
+                <div class="qty-box">
+                  <button type="button" id="adet-azalt" class="qty-btn" aria-label="Adedi azalt">−</button>
+                  <span id="adet-gosterge" class="qty-val">${seciliAdet}</span>
+                  <button type="button" id="adet-arttir" class="qty-btn" aria-label="Adedi artır">+</button>
+                </div>
+                <button type="button" id="detay-sepete-ekle" class="add-btn" ${urun.stok === 0 ? "disabled" : ""}>
+                  Sepete Ekle
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const gosterge = document.getElementById("adet-gosterge");
+        document.getElementById("adet-azalt").addEventListener("click", () => {
+          if (seciliAdet > 1) {
+            seciliAdet -= 1;
+            gosterge.textContent = seciliAdet;
+          }
+        });
+
+        document.getElementById("adet-arttir").addEventListener("click", () => {
+          if (seciliAdet < urun.stok) {
+            seciliAdet += 1;
+            gosterge.textContent = seciliAdet;
+          }
+        });
+
+        document.getElementById("detay-sepete-ekle").addEventListener("click", () => {
+          if (seciliAdet > 0) sepeteEkle(urun, seciliAdet);
+        });
+      })
+      .catch(() => {
+        detayAlani.textContent = "Ürünler yüklenemedi. Lütfen sayfayı yenileyin.";
+      });
+  </script>
+</body>
+</html>

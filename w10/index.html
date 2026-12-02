@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fleur de Soie — Sanat Baskıları</title>
+  <style>
+    :root {
+      --bg: #090b14;
+      --surface: #121629;
+      --surface-2: #191f3a;
+      --text: #eef2ff;
+      --muted: #9aa4c7;
+      --cyan: #00f5d4;
+      --purple: #9b5de5;
+      --danger: #ff4d6d;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top right, rgba(155, 93, 229, 0.14), transparent 45%),
+                  radial-gradient(circle at top left, rgba(0, 245, 212, 0.12), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Ortak Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 11, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--cyan);
+    }
+
+    .logo span { color: var(--purple); }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 0.95rem;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    nav a:hover, nav a.active { color: var(--cyan); }
+
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface-2);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #090b14;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1200px;
+      margin: 2rem auto 1rem;
+      padding: 2.5rem 1.75rem;
+      border-radius: 20px;
+      background: linear-gradient(125deg, rgba(0, 245, 212, 0.1), rgba(155, 93, 229, 0.14));
+      border: 1px solid var(--border);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(0, 245, 212, 0.12);
+      border: 1px solid rgba(0, 245, 212, 0.3);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 650px;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #090b14;
+      font-weight: 700;
+      padding: 0.7rem 1.35rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); opacity: 0.95; }
+
+    /* Kontroller */
+    main {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1rem 1.25rem 3rem;
+      flex: 1;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 1rem 0 1.75rem;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 440px;
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-box:focus { border-color: var(--cyan); }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover { border-color: var(--cyan); color: var(--text); }
+
+    .filter-btn.active {
+      background: rgba(0, 245, 212, 0.16);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* Kart Gridi */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 245, 212, 0.4);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      aspect-ratio: 3 / 2;
+      background: var(--surface-2);
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .discount-badge {
+      position: absolute;
+      top: 0.65rem;
+      left: 0.65rem;
+      background: var(--purple);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .stock-alert {
+      position: absolute;
+      top: 0.65rem;
+      right: 0.65rem;
+      background: rgba(255, 77, 109, 0.92);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .card-body {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex: 1;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .card-title { font-size: 1.05rem; font-weight: 700; }
+
+    .card-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+
+    .price { font-size: 1.15rem; font-weight: 800; color: var(--text); }
+    .old-price { font-size: 0.85rem; color: var(--muted); text-decoration: line-through; }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .btn-outline {
+      text-align: center;
+      padding: 0.55rem;
+      border-radius: 8px;
+      border: 1px solid rgba(155, 93, 229, 0.5);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .btn-outline:hover { background: rgba(155, 93, 229, 0.2); }
+
+    .btn-add {
+      padding: 0.55rem;
+      border-radius: 8px;
+      border: none;
+      background: var(--cyan);
+      color: #090b14;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-add:hover { opacity: 0.9; }
+
+    /* Sepet Modal */
+    dialog {
+      margin: auto;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      border-radius: 16px;
+      padding: 1.5rem;
+      max-width: 480px;
+      width: calc(100% - 2rem);
+    }
+
+    dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    /* Ortak Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+  <link rel="stylesheet" href="fleur.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">Fleur de Soie</a>
+      <nav>
+        <a href="index.html" class="active">Ana Sayfa</a>
+        <a href="contact.html">İletişim</a>
+        <a href="#sepet" id="sepet-ac" class="cart-btn">
+          Sepetim <span id="sepet-sayac" class="badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Camın<br /><em>ardındaki</em><br />bahçe</h1>
+      <p>Çiçek natürmortları, bahçe manzaraları ve tarihi vitraylardan oluşan sanat baskısı seçkisi. Bazı baskılar indirimde.</p>
+      <a href="#urunler" class="btn-primary">Koleksiyonu incele</a>
+    </div>
+    <figure>
+      <img src="art/1958.46.jpg" alt="Odilon Redon’un vazodaki çiçekleri resmettiği eseri" fetchpriority="high" />
+      <figcaption>Odilon Redon · Çiçekli Vazo, 1916</figcaption>
+    </figure>
+  </section>
+
+  <main id="urunler">
+    <h2 class="catalog-title">Sanat baskıları</h2>
+    <div class="controls">
+      <input
+        type="search"
+        id="arama-kutusu"
+        class="search-box"
+        aria-label="Eser adına göre ara"
+        placeholder="Eser adına göre ara"
+      />
+      <div id="kategori-filtreleri" class="filters"></div>
+    </div>
+
+    <div id="urun-grid" class="grid"></div>
+  </main>
+
+  <dialog id="sepet-modal">
+    <h2 style="margin-bottom: 0.75rem;">Sepetim</h2>
+    <div id="sepet-icerik"></div>
+    <p id="sepet-toplam" style="font-weight: 800; color: var(--cyan); margin-top: 1rem;"></p>
+    <div style="display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1.25rem;">
+      <button type="button" id="sepet-temizle" class="filter-btn">Temizle</button>
+      <button type="button" id="sepet-kapat" class="btn-primary">Kapat</button>
+    </div>
+  </dialog>
+
+  <footer>
+    <p>Fleur de Soie · E-ticaret proje vitrini</p>
+  </footer>
+
+  <script>
+    const CART_KEY = "fleur_de_soie_sepet";
+    let tumUrunler = [];
+    let aktifKategori = "Tümü";
+
+    function sepetiGetir() {
+      try {
+        return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function sepetiKaydet(sepet) {
+      localStorage.setItem(CART_KEY, JSON.stringify(sepet));
+      sepetRozetiniGuncelle();
+    }
+
+    function sepetRozetiniGuncelle() {
+      const sepet = sepetiGetir();
+      const toplamAdet = sepet.reduce((acc, item) => acc + item.adet, 0);
+      document.getElementById("sepet-sayac").textContent = toplamAdet;
+    }
+
+    function sepeteEkle(urunId, adet = 1) {
+      const urun = tumUrunler.find((u) => u.id === urunId);
+      if (!urun) return;
+
+      const sepet = sepetiGetir();
+      const mevcut = sepet.find((item) => item.id === urun.id);
+      const yeniAdet = (mevcut ? mevcut.adet : 0) + adet;
+
+      if (yeniAdet > urun.stok) {
+        alert(`Stok sınırına ulaşıldı (Maksimum ${urun.stok} adet).`);
+        return;
+      }
+
+      if (mevcut) {
+        mevcut.adet = yeniAdet;
+      } else {
+        sepet.push({ id: urun.id, ad: urun.ad, fiyat: urun.fiyat, adet });
+      }
+
+      sepetiKaydet(sepet);
+    }
+
+    function kategorileriOlustur(urunler) {
+      const konteyner = document.getElementById("kategori-filtreleri");
+      const kategoriler = ["Tümü", ...new Set(urunler.map((u) => u.kategori))];
+      konteyner.innerHTML = "";
+
+      kategoriler.forEach((kat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `filter-btn ${kat === aktifKategori ? "active" : ""}`;
+        btn.textContent = kat;
+        btn.addEventListener("click", () => {
+          aktifKategori = kat;
+          kategorileriOlustur(tumUrunler);
+          urunleriFiltreleVeCiz();
+        });
+        konteyner.appendChild(btn);
+      });
+    }
+
+    function urunleriFiltreleVeCiz() {
+      const aramaMetni = document.getElementById("arama-kutusu").value.trim().toLocaleLowerCase("tr");
+      const grid = document.getElementById("urun-grid");
+
+      const filtrelenmis = tumUrunler.filter((urun) => {
+        const kategoriUygun = aktifKategori === "Tümü" || urun.kategori === aktifKategori;
+        const aramaUygun = urun.ad.toLocaleLowerCase("tr").includes(aramaMetni);
+        return kategoriUygun && aramaUygun;
+      });
+
+      if (filtrelenmis.length === 0) {
+        grid.innerHTML = `<p style="color: var(--muted);">Arama kriterlerine uygun ürün bulunamadı.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtrelenmis
+        .map((urun) => {
+          const indirimOrani =
+            urun.eski_fiyat && urun.eski_fiyat > urun.fiyat
+              ? Math.round(((urun.eski_fiyat - urun.fiyat) / urun.eski_fiyat) * 100)
+              : 0;
+
+          return `
+            <article class="card">
+              <div class="card-img-wrap">
+                <img src="${urun.gorsel}" alt="${urun.ad}" loading="lazy" />
+                ${indirimOrani > 0 ? `<span class="discount-badge">-%${indirimOrani}</span>` : ""}
+                ${urun.stok < 5 ? `<span class="stock-alert">Son ${urun.stok} ürün!</span>` : ""}
+              </div>
+              <div class="card-body">
+                <div class="meta">
+                  <span>${urun.kategori}</span>
+                  <span>★ ${urun.puan}</span>
+                </div>
+                <h2 class="card-title">${urun.ad}</h2>
+                <p class="card-desc">${urun.kisa_aciklama}</p>
+                <div class="price-row">
+                  <span class="price">${urun.fiyat.toLocaleString("tr-TR")} TL</span>
+                  ${
+                    urun.eski_fiyat
+                      ? `<span class="old-price">${urun.eski_fiyat.toLocaleString("tr-TR")} TL</span>`
+                      : ""
+                  }
+                </div>
+                <div class="card-actions">
+                  <a href="product.html?id=${urun.id}" class="btn-outline">Detaylar</a>
+                  <button type="button" class="btn-add" onclick="sepeteEkle(${urun.id}, 1)">Sepete Ekle</button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function sepetModaliniAc() {
+      const dialog = document.getElementById("sepet-modal");
+      const icerik = document.getElementById("sepet-icerik");
+      const toplamEl = document.getElementById("sepet-toplam");
+      const sepet = sepetiGetir();
+
+      if (sepet.length === 0) {
+        icerik.innerHTML = `<p style="color: var(--muted);">Sepetiniz şu an boş.</p>`;
+        toplamEl.textContent = "";
+      } else {
+        icerik.innerHTML = sepet
+          .map(
+            (item) => `
+            <div class="cart-item">
+              <span>${item.ad} <strong>(x${item.adet})</strong></span>
+              <span>${(item.fiyat * item.adet).toLocaleString("tr-TR")} TL</span>
+            </div>
+          `
+          )
+          .join("");
+        const genelToplam = sepet.reduce((sum, i) => sum + i.fiyat * i.adet, 0);
+        toplamEl.textContent = `Toplam: ${genelToplam.toLocaleString("tr-TR")} TL`;
+      }
+
+      if (!dialog.open) dialog.showModal();
+    }
+
+    document.getElementById("arama-kutusu").addEventListener("input", urunleriFiltreleVeCiz);
+    document.getElementById("sepet-ac").addEventListener("click", (e) => {
+      e.preventDefault();
+      sepetModaliniAc();
+    });
+    document.getElementById("sepet-kapat").addEventListener("click", () => {
+      document.getElementById("sepet-modal").close();
+    });
+    document.getElementById("sepet-temizle").addEventListener("click", () => {
+      sepetiKaydet([]);
+      sepetModaliniAc();
+    });
+
+    if (window.location.hash === "#sepet") sepetModaliniAc();
+
+    fetch("products.json")
+      .then((res) => {
+        if (!res.ok) throw new Error("products.json okunamadı");
+        return res.json();
+      })
+      .then((data) => {
+        tumUrunler = data;
+        kategorileriOlustur(tumUrunler);
+        urunleriFiltreleVeCiz();
+        sepetRozetiniGuncelle();
+      })
+      .catch((err) => {
+        document.getElementById("urun-grid").innerHTML =
+          `<p style="color: var(--danger);">Ürünler yüklenirken hata oluştu: ${err.message}</p>`;
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İletişim — Fleur de Soie</title>
+  <style>
+    :root {
+      --bg: #090b14;
+      --surface: #121629;
+      --surface-2: #191f3a;
+      --text: #eef2ff;
+      --muted: #9aa4c7;
+      --cyan: #00f5d4;
+      --purple: #9b5de5;
+      --danger: #ff4d6d;
+      --ok: #2ec4b6;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(9, 11, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 50;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .logo { font-size: 1.35rem; font-weight: 800; color: var(--cyan); }
+    .logo span { color: var(--purple); }
+
+    nav { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+    nav a { font-size: 0.95rem; color: var(--muted); }
+    nav a:hover, nav a.active { color: var(--cyan); }
+
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface-2);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #090b14;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    main {
+      max-width: 1100px;
+      width: 100%;
+      margin: 2rem auto;
+      padding: 0 1.25rem 3rem;
+      flex: 1;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+    }
+
+    .info-card h2 {
+      font-size: 1.05rem;
+      color: var(--cyan);
+      margin-bottom: 0.4rem;
+    }
+
+    .info-card p { color: var(--muted); font-size: 0.9rem; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    /* SSS Akordeon */
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+
+    .faq-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: var(--text);
+      border: none;
+      padding: 0.95rem 1.1rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-btn:hover { color: var(--cyan); }
+
+    .faq-panel {
+      display: none;
+      padding: 0 1.1rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .faq-item.open .faq-panel { display: block; }
+
+    /* İletişim Formu */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.35rem; }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    input:focus, textarea:focus { outline: none; border-color: var(--cyan); }
+
+    .submit-btn {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #090b14;
+      border: none;
+      padding: 0.75rem 1.4rem;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .form-msg { margin-top: 0.85rem; font-size: 0.9rem; font-weight: 600; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+  <link rel="stylesheet" href="fleur.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">Fleur de Soie</a>
+      <nav>
+        <a href="index.html">Ana Sayfa</a>
+        <a href="contact.html" class="active">İletişim</a>
+        <a href="index.html#sepet" class="cart-btn">
+          Sepetim <span id="sepet-sayac" class="badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="page-title">İletişim</h1>
+    <section class="info-grid">
+      <div class="info-card">
+        <h2>Kargo</h2>
+        <p>Örnek teslim süresi 2–4 iş günü. Baskılar düz, sert karton ambalajda gönderim için tasarlandı.</p>
+      </div>
+      <div class="info-card">
+        <h2>Baskı garantisi</h2>
+        <p>Örnek mağaza politikasında hasarlı ve hatalı baskılar için değişim öngörülür.</p>
+      </div>
+      <div class="info-card">
+        <h2>Baskı seçimi</h2>
+        <p>Ölçü ve kâğıt bilgilerini her eserin detay sayfasında bulabilirsiniz.</p>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section>
+        <h2 style="margin-bottom: 1rem;">Sıkça Sorulan Sorular</h2>
+
+        <div class="faq-item open">
+          <button type="button" class="faq-btn">
+            <span>Siparişim ne zaman kargoya verilir?</span>
+            <span>−</span>
+          </button>
+          <div class="faq-panel">Örnek sipariş akışında baskılar 1–2 iş günü içinde hazırlanır.</div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-btn">
+            <span>Ürünlerin garanti ve iade koşulları nelerdir?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-panel">Bu vitrin ödev amaçlıdır. Örnek mağaza politikasında hasarlı baskı değişimi ve kullanılmamış baskı iadesi öngörülür.</div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-btn">
+            <span>Baskılar çerçeveli mi?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-panel">Baskılar çerçevesiz listelenir. Ürün sayfasında kâğıt ölçüsü yer alır.</div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-btn">
+            <span>Eserlerin asıllarını nerede görebilirim?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-panel">Her ürün sayfasında Cleveland Museum of Art koleksiyon kaydına bağlantı bulunur.</div>
+        </div>
+      </section>
+
+      <section class="form-card">
+        <h2 style="margin-bottom: 1rem;">İletişim Formu</h2>
+        <form id="iletisim-formu" novalidate>
+          <div class="form-group">
+            <label for="ad-soyad">Ad Soyad</label>
+            <input type="text" id="ad-soyad" placeholder="Adınız Soyadınız" />
+          </div>
+          <div class="form-group">
+            <label for="eposta">E-posta</label>
+            <input type="email" id="eposta" placeholder="ornek@alanadi.com" />
+          </div>
+          <div class="form-group">
+            <label for="konu">Konu</label>
+            <input type="text" id="konu" placeholder="Sipariş / Teknik Destek" />
+          </div>
+          <div class="form-group">
+            <label for="mesaj">Mesaj</label>
+            <textarea id="mesaj" rows="4" placeholder="Mesajınızı buraya yazın..."></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Gönder</button>
+          <p id="form-sonuc" class="form-msg" role="status"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Fleur de Soie · E-ticaret proje vitrini</p>
+  </footer>
+
+  <script>
+    const CART_KEY = "fleur_de_soie_sepet";
+    try {
+      const sepet = JSON.parse(localStorage.getItem(CART_KEY)) || [];
+      document.getElementById("sepet-sayac").textContent = sepet.reduce((a, b) => a + b.adet, 0);
+    } catch {
+      document.getElementById("sepet-sayac").textContent = "0";
+    }
+
+    document.querySelectorAll(".faq-btn").forEach((btn) => {
+      btn.setAttribute("aria-expanded", String(btn.parentElement.classList.contains("open")));
+      btn.addEventListener("click", () => {
+        const item = btn.parentElement;
+        const open = item.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(open));
+        const icon = btn.querySelector("span:last-child");
+        icon.textContent = item.classList.contains("open") ? "−" : "+";
+      });
+    });
+
+    document.getElementById("iletisim-formu").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const adSoyad = document.getElementById("ad-soyad").value.trim();
+      const eposta = document.getElementById("eposta").value.trim();
+      const konu = document.getElementById("konu").value.trim();
+      const mesaj = document.getElementById("mesaj").value.trim();
+      const sonucEl = document.getElementById("form-sonuc");
+
+      const epostaRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      if (!adSoyad || !eposta || !konu || !mesaj) {
+        sonucEl.style.color = "var(--danger)";
+        sonucEl.textContent = "Lütfen tüm alanları eksiksiz doldurun.";
+        return;
+      }
+
+      if (!epostaRegex.test(eposta)) {
+        sonucEl.style.color = "var(--danger)";
+        sonucEl.textContent = "Lütfen geçerli bir e-posta adresi girin.";
+        return;
+      }
+
+      sonucEl.style.color = "var(--ok)";
+      sonucEl.textContent = "Form doğrulandı. Bu örnek vitrin mesaj göndermez.";
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

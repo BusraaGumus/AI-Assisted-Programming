@@ -1,0 +1,138 @@
+[
+  {
+    "id": 1,
+    "ad": "Çiçekli Vazo",
+    "kategori": "Natürmort",
+    "fiyat": 690,
+    "eski_fiyat": 840,
+    "stok": 4,
+    "puan": 4.9,
+    "gorsel": "art/1958.46.jpg",
+    "eser": "1958.46",
+    "kisa_aciklama": "Pastel tonlu çiçekler ve yumuşak bir fon.",
+    "ozellikler": [
+      "Odilon Redon · 1916",
+      "30 × 40 cm mat sanat kâğıdı",
+      "Çerçevesiz baskı"
+    ]
+  },
+  {
+    "id": 2,
+    "ad": "Nilüferler",
+    "kategori": "Bahçe",
+    "fiyat": 920,
+    "eski_fiyat": 1100,
+    "stok": 8,
+    "puan": 4.8,
+    "gorsel": "art/1960.81.jpg",
+    "eser": "1960.81",
+    "kisa_aciklama": "Göl yüzeyinde su bitkileri ve yansımalar.",
+    "ozellikler": [
+      "Claude Monet · yaklaşık 1915–26",
+      "40 × 50 cm mat sanat kâğıdı",
+      "Çerçevesiz baskı"
+    ]
+  },
+  {
+    "id": 3,
+    "ad": "Cam Vazoda Çiçekler",
+    "kategori": "Natürmort",
+    "fiyat": 760,
+    "eski_fiyat": 900,
+    "stok": 6,
+    "puan": 4.8,
+    "gorsel": "art/1960.108.jpg",
+    "eser": "1960.108",
+    "kisa_aciklama": "Koyu fon üzerinde ayrıntılı bir çiçek aranjmanı.",
+    "ozellikler": [
+      "Ambrosius Bosschaert · 1606",
+      "30 × 40 cm mat sanat kâğıdı",
+      "Çerçevesiz baskı"
+    ]
+  },
+  {
+    "id": 4,
+    "ad": "Kurtboğan Yapraklı Vitray",
+    "kategori": "Vitray",
+    "fiyat": 680,
+    "eski_fiyat": 0,
+    "stok": 3,
+    "puan": 4.7,
+    "gorsel": "art/1977.89.jpg",
+    "eser": "1977.89",
+    "kisa_aciklama": "Tarihi bir vitray panelinin yaprak desenli baskısı.",
+    "ozellikler": [
+      "Fransa · yaklaşık 1275–1300",
+      "30 × 40 cm mat sanat kâğıdı",
+      "Çerçevesiz baskı"
+    ]
+  },
+  {
+    "id": 5,
+    "ad": "Bahar Çiçekleri",
+    "kategori": "Natürmort",
+    "fiyat": 780,
+    "eski_fiyat": 0,
+    "stok": 10,
+    "puan": 4.8,
+    "gorsel": "art/1953.155.jpg",
+    "eser": "1953.155",
+    "kisa_aciklama": "Monet’nin erken dönem bahar buketi.",
+    "ozellikler": [
+      "Claude Monet · 1864",
+      "30 × 40 cm mat sanat kâğıdı",
+      "Çerçevesiz baskı"
+    ]
+  },
+  {
+    "id": 6,
+    "ad": "Rousseau Ailesinin Bahçesi",
+    "kategori": "Bahçe",
+    "fiyat": 880,
+    "eski_fiyat": 1020,
+    "stok": 7,
+    "puan": 4.6,
+    "gorsel": "art/1950.582.jpg",
+    "eser": "1950.582",
+    "kisa_aciklama": "Ağaçlar ve bahçe yollarıyla çevrelenmiş bir kır sahnesi.",
+    "ozellikler": [
+      "James Ensor · 1885",
+      "40 × 50 cm mat sanat kâğıdı",
+      "Çerçevesiz baskı"
+    ]
+  },
+  {
+    "id": 7,
+    "ad": "Ağaçlar ve Çalılıklar",
+    "kategori": "Bahçe",
+    "fiyat": 560,
+    "eski_fiyat": 0,
+    "stok": 9,
+    "puan": 4.7,
+    "gorsel": "art/1978.52.jpg",
+    "eser": "1978.52",
+    "kisa_aciklama": "Ağaç gövdeleri ve sık bitki örtüsünden oluşan bir doğa etüdü.",
+    "ozellikler": [
+      "Garden William Fraser · 1885",
+      "24 × 30 cm mat sanat kâğıdı",
+      "Çerçevesiz baskı"
+    ]
+  },
+  {
+    "id": 8,
+    "ad": "Sarı Fon Önünde Çiçekler",
+    "kategori": "Natürmort",
+    "fiyat": 720,
+    "eski_fiyat": 850,
+    "stok": 4,
+    "puan": 4.9,
+    "gorsel": "art/1935.233.jpg",
+    "eser": "1935.233",
+    "kisa_aciklama": "Sıcak toprak tonları üzerinde renkli bir buket.",
+    "ozellikler": [
+      "Odilon Redon · yaklaşık 1905",
+      "30 × 40 cm mat sanat kâğıdı",
+      "Çerçevesiz baskı"
+    ]
+  }
+]
