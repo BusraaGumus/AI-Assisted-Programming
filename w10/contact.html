@@ -205,7 +205,7 @@
       <nav>
         <a href="index.html">Ana Sayfa</a>
         <a href="contact.html" class="active">İletişim</a>
-        <a href="index.html#sepet" class="cart-btn">
+        <a href="cart.html" class="cart-btn">
           Sepetim <span id="sepet-sayac" class="badge">0</span>
         </a>
       </nav>
@@ -296,15 +296,8 @@
     <p>Fleur de Soie · E-ticaret proje vitrini</p>
   </footer>
 
+  <script src="app.js"></script>
   <script>
-    const CART_KEY = "fleur_de_soie_sepet";
-    try {
-      const sepet = JSON.parse(localStorage.getItem(CART_KEY)) || [];
-      document.getElementById("sepet-sayac").textContent = sepet.reduce((a, b) => a + b.adet, 0);
-    } catch {
-      document.getElementById("sepet-sayac").textContent = "0";
-    }
-
     document.querySelectorAll(".faq-btn").forEach((btn) => {
       btn.setAttribute("aria-expanded", String(btn.parentElement.classList.contains("open")));
       btn.addEventListener("click", () => {

@@ -85,3 +85,38 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   .nav-container { gap: .65rem; }
   nav { gap: .8rem; }
 }
+
+/* Ortak toast bildirimi (app.js) */
+.toast-stack {
+  position: fixed;
+  top: 92px;
+  right: 1.25rem;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  width: min(330px, calc(100% - 2.5rem));
+  pointer-events: none;
+}
+.toast {
+  display: grid;
+  gap: .15rem;
+  padding: .85rem 1rem .85rem 1.1rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--cyan);
+  box-shadow: 0 10px 30px rgba(48, 40, 33, .16);
+  animation: toast-giris .3s ease-out both;
+  pointer-events: auto;
+}
+.toast strong { font-family: var(--display); font-weight: 400; font-size: 1.2rem; line-height: 1.15; }
+.toast span { font-size: .88rem; color: var(--muted); }
+.toast-uyari { border-left-color: var(--danger); }
+.toast-uyari strong { color: var(--danger); }
+.toast-cikis { animation: toast-cikis .35s ease-in forwards; }
+@keyframes toast-giris { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes toast-cikis { to { opacity: 0; transform: translateX(24px); } }
+@media (prefers-reduced-motion: reduce) {
+  .toast, .toast-cikis { animation-duration: .01ms; }
+}

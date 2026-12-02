@@ -328,29 +328,6 @@
 
     .btn-add:hover { opacity: 0.9; }
 
-    /* Sepet Modal */
-    dialog {
-      margin: auto;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid rgba(0, 245, 212, 0.35);
-      border-radius: 16px;
-      padding: 1.5rem;
-      max-width: 480px;
-      width: calc(100% - 2rem);
-    }
-
-    dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
-
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.6rem 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.9rem;
-    }
-
     /* Ortak Footer */
     footer {
       border-top: 1px solid var(--border);
@@ -370,7 +347,7 @@
       <nav>
         <a href="index.html" class="active">Ana Sayfa</a>
         <a href="contact.html">İletişim</a>
-        <a href="#sepet" id="sepet-ac" class="cart-btn">
+        <a href="cart.html" class="cart-btn">
           Sepetim <span id="sepet-sayac" class="badge">0</span>
         </a>
       </nav>
@@ -405,64 +382,22 @@
     <div id="urun-grid" class="grid"></div>
   </main>
 
-  <dialog id="sepet-modal">
-    <h2 style="margin-bottom: 0.75rem;">Sepetim</h2>
-    <div id="sepet-icerik"></div>
-    <p id="sepet-toplam" style="font-weight: 800; color: var(--cyan); margin-top: 1rem;"></p>
-    <div style="display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1.25rem;">
-      <button type="button" id="sepet-temizle" class="filter-btn">Temizle</button>
-      <button type="button" id="sepet-kapat" class="btn-primary">Kapat</button>
-    </div>
-  </dialog>
-
   <footer>
     <p>Fleur de Soie · E-ticaret proje vitrini</p>
   </footer>
 
+  <script src="app.js"></script>
   <script>
-    const CART_KEY = "fleur_de_soie_sepet";
+    // Eski "#sepet" bağlantıları artık Sepetim sayfasına gider.
+    if (window.location.hash === "#sepet") window.location.replace("cart.html");
+
     let tumUrunler = [];
     let aktifKategori = "Tümü";
 
-    function sepetiGetir() {
-      try {
-        return JSON.parse(localStorage.getItem(CART_KEY)) || [];
-      } catch {
-        return [];
-      }
-    }
-
-    function sepetiKaydet(sepet) {
-      localStorage.setItem(CART_KEY, JSON.stringify(sepet));
-      sepetRozetiniGuncelle();
-    }
-
-    function sepetRozetiniGuncelle() {
-      const sepet = sepetiGetir();
-      const toplamAdet = sepet.reduce((acc, item) => acc + item.adet, 0);
-      document.getElementById("sepet-sayac").textContent = toplamAdet;
-    }
-
-    function sepeteEkle(urunId, adet = 1) {
+    // Kartlardaki "Sepete Ekle" butonu app.js içindeki sepeteEkle() fonksiyonunu tetikler.
+    function urunuSepeteEkle(urunId) {
       const urun = tumUrunler.find((u) => u.id === urunId);
-      if (!urun) return;
-
-      const sepet = sepetiGetir();
-      const mevcut = sepet.find((item) => item.id === urun.id);
-      const yeniAdet = (mevcut ? mevcut.adet : 0) + adet;
-
-      if (yeniAdet > urun.stok) {
-        alert(`Stok sınırına ulaşıldı (Maksimum ${urun.stok} adet).`);
-        return;
-      }
-
-      if (mevcut) {
-        mevcut.adet = yeniAdet;
-      } else {
-        sepet.push({ id: urun.id, ad: urun.ad, fiyat: urun.fiyat, adet });
-      }
-
-      sepetiKaydet(sepet);
+      if (urun) sepeteEkle(urun, 1);
     }
 
     function kategorileriOlustur(urunler) {
@@ -530,7 +465,7 @@
                 </div>
                 <div class="card-actions">
                   <a href="product.html?id=${urun.id}" class="btn-outline">Detaylar</a>
-                  <button type="button" class="btn-add" onclick="sepeteEkle(${urun.id}, 1)">Sepete Ekle</button>
+                  <button type="button" class="btn-add" onclick="urunuSepeteEkle(${urun.id})">Sepete Ekle</button>
                 </div>
               </div>
             </article>
@@ -539,47 +474,7 @@
         .join("");
     }
 
-    function sepetModaliniAc() {
-      const dialog = document.getElementById("sepet-modal");
-      const icerik = document.getElementById("sepet-icerik");
-      const toplamEl = document.getElementById("sepet-toplam");
-      const sepet = sepetiGetir();
-
-      if (sepet.length === 0) {
-        icerik.innerHTML = `<p style="color: var(--muted);">Sepetiniz şu an boş.</p>`;
-        toplamEl.textContent = "";
-      } else {
-        icerik.innerHTML = sepet
-          .map(
-            (item) => `
-            <div class="cart-item">
-              <span>${item.ad} <strong>(x${item.adet})</strong></span>
-              <span>${(item.fiyat * item.adet).toLocaleString("tr-TR")} TL</span>
-            </div>
-          `
-          )
-          .join("");
-        const genelToplam = sepet.reduce((sum, i) => sum + i.fiyat * i.adet, 0);
-        toplamEl.textContent = `Toplam: ${genelToplam.toLocaleString("tr-TR")} TL`;
-      }
-
-      if (!dialog.open) dialog.showModal();
-    }
-
     document.getElementById("arama-kutusu").addEventListener("input", urunleriFiltreleVeCiz);
-    document.getElementById("sepet-ac").addEventListener("click", (e) => {
-      e.preventDefault();
-      sepetModaliniAc();
-    });
-    document.getElementById("sepet-kapat").addEventListener("click", () => {
-      document.getElementById("sepet-modal").close();
-    });
-    document.getElementById("sepet-temizle").addEventListener("click", () => {
-      sepetiKaydet([]);
-      sepetModaliniAc();
-    });
-
-    if (window.location.hash === "#sepet") sepetModaliniAc();
 
     fetch("products.json")
       .then((res) => {
@@ -590,7 +485,6 @@
         tumUrunler = data;
         kategorileriOlustur(tumUrunler);
         urunleriFiltreleVeCiz();
-        sepetRozetiniGuncelle();
       })
       .catch((err) => {
         document.getElementById("urun-grid").innerHTML =

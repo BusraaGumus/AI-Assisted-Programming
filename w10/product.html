@@ -205,7 +205,7 @@
       <nav>
         <a href="index.html">Ana Sayfa</a>
         <a href="contact.html">İletişim</a>
-        <a href="index.html#sepet" class="cart-btn">
+        <a href="cart.html" class="cart-btn">
           Sepetim <span id="sepet-sayac" class="badge">0</span>
         </a>
       </nav>
@@ -221,45 +221,11 @@
     <p>Fleur de Soie · E-ticaret proje vitrini</p>
   </footer>
 
+  <script src="app.js"></script>
   <script>
-    const CART_KEY = "fleur_de_soie_sepet";
-
-    function sepetiGetir() {
-      try {
-        return JSON.parse(localStorage.getItem(CART_KEY)) || [];
-      } catch {
-        return [];
-      }
-    }
-
-    function sepetRozetiniGuncelle() {
-      const toplam = sepetiGetir().reduce((acc, item) => acc + item.adet, 0);
-      document.getElementById("sepet-sayac").textContent = toplam;
-    }
-
-    function sepeteEkle(urun, adet) {
-      const sepet = sepetiGetir();
-      const mevcut = sepet.find((i) => i.id === urun.id);
-      const yeniAdet = (mevcut ? mevcut.adet : 0) + adet;
-
-      if (yeniAdet > urun.stok) {
-        alert(`Stok sınırını aştınız. En fazla ${urun.stok} adet ekleyebilirsiniz.`);
-        return;
-      }
-
-      if (mevcut) mevcut.adet = yeniAdet;
-      else sepet.push({ id: urun.id, ad: urun.ad, fiyat: urun.fiyat, adet });
-
-      localStorage.setItem(CART_KEY, JSON.stringify(sepet));
-      sepetRozetiniGuncelle();
-      alert(`${adet} adet "${urun.ad}" sepete eklendi.`);
-    }
-
     const params = new URLSearchParams(window.location.search);
     const idParam = Number(params.get("id"));
     const detayAlani = document.getElementById("detay-alani");
-
-    sepetRozetiniGuncelle();
 
     fetch("products.json")
       .then((res) => {
@@ -339,6 +305,7 @@
         });
 
         document.getElementById("detay-sepete-ekle").addEventListener("click", () => {
+          // app.js: ürün sepette varsa adedini artırır, stok sınırını aşmaz ve toast gösterir.
           if (seciliAdet > 0) sepeteEkle(urun, seciliAdet);
         });
       })
